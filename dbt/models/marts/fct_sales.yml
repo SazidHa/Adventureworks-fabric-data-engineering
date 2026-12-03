@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Sales fact table containing order-level measures and dimensional keys."
+
+    columns:
+      - name: order_number
+        data_tests:
+          - not_null
+
+      - name: order_line_item
+        data_tests:
+          - not_null
+
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+
+      - name: territory_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_territory')
+                field: territory_key
+
+      - name: order_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: order_quantity
+        data_tests:
+          - not_null
+
+      - name: revenue
+        data_tests:
+          - not_null
+
+      - name: cost
+        data_tests:
+          - not_null
+
+      - name: profit
+        data_tests:
+          - not_null

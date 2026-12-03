@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_sales
+    description: "Staging model for cleaned AdventureWorks sales data."
+
+    columns:
+      - name: order_number
+        data_tests:
+          - not_null
+
+      - name: order_line_item
+        data_tests:
+          - not_null
+
+      - name: product_key
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        data_tests:
+          - not_null
+
+      - name: territory_key
+        data_tests:
+          - not_null
+
+      - name: order_quantity
+        data_tests:
+          - not_null

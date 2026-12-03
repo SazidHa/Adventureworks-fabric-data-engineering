@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: dbo
+    database: lh_adventureworks
+    schema: dbo
+    description: Trusted Silver data from the AdventureWorks Lakehouse
+
+    tables:
+      - name: silver_calendar
+        description: Cleaned calendar source from the Silver Lakehouse layer
+
+      - name: silver_customers
+        description: Cleaned customer source from the Silver Lakehouse layer
+
+      - name: silver_product_categories
+        description: Cleaned product category source from the Silver Lakehouse layer
+
+      - name: silver_product_subcategories
+        description: Cleaned product subcategory source from the Silver Lakehouse layer
+
+      - name: silver_products
+        description: Cleaned product source from the Silver Lakehouse layer
+
+      - name: silver_returns
+        description: Cleaned returns source from the Silver Lakehouse layer
+
+      - name: silver_sales
+        description: Cleaned sales source from the Silver Lakehouse layer
+
+      - name: silver_territories
+        description: Cleaned territory source from the Silver Lakehouse layer
+        

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_territory
+    description: "Sales territory dimension for regional analysis."
+
+    columns:
+      - name: territory_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: region
+        data_tests:
+          - not_null
+
+      - name: country
+        data_tests:
+          - not_null
+
+      - name: continent
+        data_tests:
+          - not_null

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Product dimension combining product, subcategory and category information."
+
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: product_price
+        data_tests:
+          - not_null
+
+      - name: product_cost
+        data_tests:
+          - not_null

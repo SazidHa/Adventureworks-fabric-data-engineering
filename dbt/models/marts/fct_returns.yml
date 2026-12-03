@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fct_returns
+    description: "Returns fact table for AdventureWorks product returns."
+
+    columns:
+      - name: return_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+
+      - name: territory_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_territory')
+                field: territory_key
+
+      - name: return_quantity
+        data_tests:
+          - not_null
